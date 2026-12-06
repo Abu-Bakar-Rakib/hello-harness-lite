@@ -1,0 +1,31 @@
+pipeline:
+  id: pipeline_Abu_Bakar_Rakib_hello_harness_lite_build_6596
+  name: pipeline_Abu_Bakar_Rakib_hello_harness_lite_build_6596
+  stages:
+    - name: Build and Test
+      id: build_and_test
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Test
+          id: test
+          run:
+            shell: bash
+            script: |-
+              export CI=true
+              python3 --version
+              pip install pytest --quiet
+              mkdir -p .harness/reports
+              pytest test_app.py --junitxml=.harness/reports/junit.xml -v
+            report:
+              type: junit
+              paths:
+                - .harness/reports/junit.xml
+  tags:
+    onboarding: "true"
